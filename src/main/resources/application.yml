@@ -1,14 +1,37 @@
+server:
+  port: 8082
+
 spring:
-  cloud:
-    consul:
-      host: localhost
-      port: 8500
-      discovery:
-        enabled: true
-      config:
-        enabled: true
-        format: yaml
-  config:
-    import: 'consul:'
   application:
     name: cv-service
+  flyway:
+    enabled: true
+    create-schemas: true
+    baseline-on-migrate: true
+    default-schema: cv_data
+    locations: classpath:db/migration
+  jpa:
+    hibernate:
+      ddl-auto: none
+      database-platform: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+    properties:
+      hibernate:
+        default_schema: cv_data
+
+bucket:
+  folder: cv/{0}
+
+cv:
+  max_elements: 2
+
+minio:
+  bucket-name: ${MINIO_CV_BUCKET:cv-bucket}
+
+keycloak:
+  cv-service:
+    realm: recruiter-app
+    client_id: ${KEYCLOAK_CV_CLIENT_ID:cv-service}
+    client_secret: ${KEYCLOAK_CV_CLIENT_SECRET}
+    urls:
+      token: ${KEYCLOAK_TOKEN_URL:http://localhost:9090/realms/recruiter-app/protocol/openid-connect/token}
