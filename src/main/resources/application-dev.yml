@@ -1,0 +1,22 @@
+spring:
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:9090/realms/recruiter-app}
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/recruiter-app
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+minio:
+  url: ${MINIO_URL:http://localhost:9000/}
+  accessKey: admin
+  secretKey: password
